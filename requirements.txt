@@ -8,3 +8,4 @@ pytest
 python-dotenv
 tzdata
 pytest-asyncio
+psycopg[binary]
