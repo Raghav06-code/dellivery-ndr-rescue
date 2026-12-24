@@ -6,6 +6,46 @@
     "reminder_delay_minutes": 30
   },
   "brands": {
+    "Bewakoof": {
+      "tone": "friendly", "allowed_actions": ["reattempt", "address_update", "prepaid", "rto"],
+      "languages": ["en", "hinglish", "hi", "ta"], "reminder_delay_minutes": 30
+    },
+    "boAt": {
+      "tone": "friendly", "allowed_actions": ["reattempt", "address_update", "prepaid", "rto"],
+      "languages": ["en", "hinglish", "hi", "ta"], "reminder_delay_minutes": 30
+    },
+    "Bombay Shaving Co": {
+      "tone": "friendly", "allowed_actions": ["reattempt", "address_update", "prepaid", "rto"],
+      "languages": ["en", "hinglish", "hi", "ta"], "reminder_delay_minutes": 30
+    },
+    "Lenskart Lite": {
+      "tone": "friendly", "allowed_actions": ["reattempt", "address_update", "prepaid", "rto"],
+      "languages": ["en", "hinglish", "hi", "ta"], "reminder_delay_minutes": 30
+    },
+    "Mamaearth": {
+      "tone": "friendly", "allowed_actions": ["reattempt", "address_update", "prepaid", "rto"],
+      "languages": ["en", "hinglish", "hi", "ta"], "reminder_delay_minutes": 30
+    },
+    "Plum": {
+      "tone": "friendly", "allowed_actions": ["reattempt", "address_update", "prepaid", "rto"],
+      "languages": ["en", "hinglish", "hi", "ta"], "reminder_delay_minutes": 30
+    },
+    "Snitch": {
+      "tone": "friendly", "allowed_actions": ["reattempt", "address_update", "prepaid", "rto"],
+      "languages": ["en", "hinglish", "hi", "ta"], "reminder_delay_minutes": 30
+    },
+    "Sugar Cosmetics": {
+      "tone": "friendly", "allowed_actions": ["reattempt", "address_update", "prepaid", "rto"],
+      "languages": ["en", "hinglish", "hi", "ta"], "reminder_delay_minutes": 30
+    },
+    "The Souled Store": {
+      "tone": "friendly", "allowed_actions": ["reattempt", "address_update", "prepaid", "rto"],
+      "languages": ["en", "hinglish", "hi", "ta"], "reminder_delay_minutes": 30
+    },
+    "Wakefit": {
+      "tone": "friendly", "allowed_actions": ["reattempt", "address_update", "prepaid", "rto"],
+      "languages": ["en", "hinglish", "hi", "ta"], "reminder_delay_minutes": 30
+    },
     "Acme": {
       "tone": "friendly",
       "allowed_actions": ["reattempt", "address_update", "prepaid", "rto"],

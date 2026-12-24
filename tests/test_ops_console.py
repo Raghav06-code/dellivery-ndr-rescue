@@ -36,7 +36,8 @@ def test_console_requires_basic_auth_and_lists_masked_conversations():
     try:
         with factory() as db:
             event = NdrEvent(ndr_id="OPS-NDR-1", awb="AWB-OPS-1", reason_code="ADDRESS_ISSUE",
-                             details=json.dumps({"brand": "Acme", "phone": "+91 9876543212"}))
+                             details=json.dumps({"brand": "Acme",
+                                                 "customer": {"phone": "+91 9876543212"}}))
             db.add(event)
             db.flush()
             conversation = Conversation(ndr_event_id=event.id, awb=event.awb, state="OPENED",

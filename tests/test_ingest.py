@@ -30,8 +30,12 @@ class FakeTMSClient:
 def test_poll_ingests_new_event_once_and_queues_opening_message():
     async def scenario():
         engine, factory = make_session_factory()
+        attempted_at = "2026-12-24T04:00:00Z"
         event = {"ndr_id": "NDR-1", "awb": "AWB-1", "status": "open", "reason_code": "ADDRESS_ISSUE",
-                 "city": "Chennai", "preferred_language": "hi"}
+                 "brand": "Wakefit", "attempted_at": attempted_at,
+                 "customer": {"name": "Sample Customer", "phone": "9876543212", "preferred_language": "ta"},
+                 "address": {"line1": "Masked Address", "city": "Chennai", "pincode": "600001"},
+                 "items": [{"name": "Sample Item"}]}
         tms = FakeTMSClient([event])
         current = [100.0]
         poller = IngestPoller(tms, session_factory=factory, monotonic=lambda: current[0])
@@ -43,12 +47,15 @@ def test_poll_ingests_new_event_once_and_queues_opening_message():
                 assert db.scalar(select(func.count()).select_from(NdrEvent)) == 1
                 conversation = db.scalar(select(Conversation))
                 assert conversation.state == "OPENED"
-                assert conversation.language == "hi"
+                assert conversation.language == "ta"
+                assert db.scalar(select(NdrEvent)).occurred_at.isoformat().startswith("2026-12-24T04:00:00")
                 timeline = db.scalar(select(Timeline).where(Timeline.conversation_id == conversation.id))
                 assert timeline.event_type == "ndr_received"
                 messages = list(db.scalars(select(Message).where(Message.conversation_id == conversation.id)))
                 assert len(messages) == 2
                 assert all(message.direction == "outbound" for message in messages)
+                assert "Sample Item" in messages[0].body
+                assert "Masked Address" not in messages[0].body
         finally:
             engine.dispose()
 

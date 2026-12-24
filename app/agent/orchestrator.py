@@ -29,14 +29,38 @@ def _details(ndr: NdrEvent | dict[str, Any] | None) -> dict[str, Any]:
     if isinstance(ndr, dict):
         nested = ndr.get("details")
         if isinstance(nested, dict):
-            return {**ndr, **nested}
-        return ndr
-    if ndr is not None and ndr.details:
+            data = {**ndr, **nested}
+        else:
+            data = dict(ndr)
+    elif ndr is not None and ndr.details:
         try:
-            return json.loads(ndr.details)
+            data = json.loads(ndr.details)
         except (TypeError, ValueError):
-            return {}
-    return {}
+            data = {}
+    else:
+        data = {}
+
+    # The sandbox feed nests profile fields, while eval records use flat fields.
+    customer = data.get("customer") if isinstance(data.get("customer"), dict) else {}
+    address_data = data.get("address") if isinstance(data.get("address"), dict) else {}
+    items = data.get("items") if isinstance(data.get("items"), list) else []
+    item = items[0] if items and isinstance(items[0], dict) else {}
+    for field, value in (
+        ("customer_name", customer.get("name")),
+        ("customer_phone", customer.get("phone")),
+        ("preferred_language", customer.get("preferred_language")),
+        ("city", address_data.get("city")),
+        ("line1", address_data.get("line1")),
+        ("pincode", address_data.get("pincode")),
+        ("item_name", item.get("name")),
+    ):
+        if not data.get(field) and value:
+            data[field] = value
+    if not data.get("customer_address"):
+        address_parts = [address_data.get(key) for key in ("line1", "city", "pincode") if address_data.get(key)]
+        if address_parts:
+            data["customer_address"] = ", ".join(str(part) for part in address_parts)
+    return data
 
 
 def _reason(ndr: NdrEvent | None, details: dict[str, Any]) -> str:

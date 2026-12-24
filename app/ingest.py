@@ -57,7 +57,8 @@ async def ingest_event(
         row.status = str(event.get("status", "open"))
         row.reason_code = event.get("reason_code", event.get("reason"))
         row.details = details
-        row.occurred_at = _event_time(event.get("occurred_at", event.get("created_at")))
+        row.occurred_at = _event_time(event.get("occurred_at") or event.get("attempted_at")
+                                      or event.get("created_at"))
 
         try:
             db.flush()
@@ -71,12 +72,17 @@ async def ingest_event(
             row.status = str(event.get("status", "open"))
             row.reason_code = event.get("reason_code", event.get("reason"))
             row.details = details
-            row.occurred_at = _event_time(event.get("occurred_at", event.get("created_at")))
+            row.occurred_at = _event_time(event.get("occurred_at") or event.get("attempted_at")
+                                          or event.get("created_at"))
             is_new = False
 
         conversation_id = None
         if is_new:
-            language = initial_language(event.get("preferred_language"), event.get("city"))
+            customer = event.get("customer") if isinstance(event.get("customer"), dict) else {}
+            address = event.get("address") if isinstance(event.get("address"), dict) else {}
+            preferred_language = event.get("preferred_language") or customer.get("preferred_language")
+            city = event.get("city") or address.get("city")
+            language = initial_language(preferred_language, city)
             conversation = Conversation(ndr_event_id=row.id, awb=awb, language=language,
                                         state="NEW", status="open")
             db.add(conversation)

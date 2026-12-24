@@ -6,10 +6,13 @@ let selectedId = null;
 
 const metrics = [
   ['Total NDRs', 'total_ndrs'], ['Contacted', 'contacted'], ['Resolved', 'resolved'],
+  ['Contacted ≤30 min (goal 100%)', 'contacted_within_30_percent', '%'],
   ['Rescued', 'rescued'], ['Rescued / contacted', 'rescued_percent_contacted', '%'],
+  ['Re-attempt success (goal 70%)', 'reattempt_success_percent', '%'], ['RTO rate (goal <24%)', 'rto_rate_percent', '%'],
   ['RTO confirmed', 'rto_confirmed'], ['Opted out', 'opted_out'], ['Ops queue', 'in_ops_queue'],
   ['Median resolve time', 'median_time_to_resolve_minutes', ' min'],
-  ['Cost / rescued', 'estimated_cost_per_rescued_inr', ' INR'],
+  ['Cost / rescued (goal ₹10)', 'estimated_cost_per_rescued_inr', ' INR'],
+  ['RTO freight avoided', 'estimated_rto_freight_avoided_inr', ' INR'],
 ];
 
 async function api(path, options = {}) {

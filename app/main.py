@@ -226,7 +226,8 @@ def create_app(*, eval_mode: bool | None = None,
                         pass
                 last = db.scalar(select(Message).where(Message.conversation_id == conversation.id)
                                  .order_by(Message.created_at.desc(), Message.id.desc()).limit(1))
-                phone = str(details.get("phone", details.get("customer_phone", "")))
+                customer = details.get("customer") if isinstance(details.get("customer"), dict) else {}
+                phone = str(details.get("phone", details.get("customer_phone", customer.get("phone", ""))))
                 digits = "".join(char for char in phone if char.isdigit())
                 masked_phone = f"••••••••{digits[-2:]}" if len(digits) >= 2 else ""
                 result.append({
