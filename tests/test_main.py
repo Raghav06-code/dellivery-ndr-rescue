@@ -1,0 +1,14 @@
+from fastapi.testclient import TestClient
+from app.main import app
+
+
+def test_healthz_returns_ok():
+    response = TestClient(app).get("/healthz")
+    assert response.status_code == 200
+    assert response.json() == {"ok": True}
+
+
+def test_ingestion_routes_are_registered():
+    paths = {route.path for route in app.routes}
+    assert "/api/webhooks/ndr" in paths
+    assert "/api/admin/poll-now" in paths

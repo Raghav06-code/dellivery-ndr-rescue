@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dellivery Ops Console</title>
+  <link rel="stylesheet" href="/ops/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><p class="eyebrow">DELLIVERY · OPERATIONS</p><h1>NDR rescue console</h1></div>
+    <button id="create-ndr" class="primary">＋ Create test NDR</button>
+  </header>
+  <main>
+    <section id="metrics" class="metrics" aria-label="NDR metrics"></section>
+    <section class="panel brand-panel"><div class="section-head"><div><h2>Brand settings</h2><p>Loaded from brands.json</p></div></div><div id="brand-config" class="brand-grid"></div></section>
+    <section class="panel">
+      <div class="section-head"><div><h2>Conversations</h2><p>Refreshes every 5 seconds</p></div><span id="refresh-status" class="muted"></span></div>
+      <div class="filters">
+        <input id="search" placeholder="Search AWB" aria-label="Search AWB">
+        <select id="filter-state" aria-label="Filter state"><option value="">All states</option></select>
+        <select id="filter-reason" aria-label="Filter reason"><option value="">All reasons</option></select>
+        <select id="filter-brand" aria-label="Filter brand"><option value="">All brands</option></select>
+        <select id="filter-language" aria-label="Filter language"><option value="">All languages</option></select>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>AWB</th><th>Brand</th><th>Reason</th><th>Language</th><th>State</th><th>Last message</th><th>Rescued</th><th>Phone</th></tr></thead><tbody id="conversation-rows"></tbody></table></div>
+      <p id="table-error" class="error" role="alert"></p>
+    </section>
+    <section id="detail" class="detail panel" hidden>
+      <div class="section-head"><div><p class="eyebrow">CONVERSATION</p><h2 id="detail-title"></h2></div><button id="close-detail" class="quiet">Close</button></div>
+      <div class="detail-grid">
+        <section class="chat-panel"><div class="section-head"><h3>Messages</h3><div class="actions"><button id="takeover" class="primary">Take over</button><button id="handback" class="quiet">Hand back to bot</button></div></div><div id="message-list" class="message-list"></div><form id="ops-form" class="ops-form"><input id="ops-text" placeholder="Reply as operations" autocomplete="off"><button class="primary">Send</button></form></section>
+        <aside class="timeline-panel"><h3>Shipment timeline</h3><ol id="timeline-list"></ol></aside>
+      </div>
+      <p id="detail-error" class="error" role="alert"></p>
+    </section>
+  </main>
+  <script src="/ops/app.js" defer></script>
+</body>
+</html>

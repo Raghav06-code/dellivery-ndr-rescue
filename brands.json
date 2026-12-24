@@ -1,0 +1,22 @@
+{
+  "default": {
+    "tone": "friendly",
+    "allowed_actions": ["reattempt", "address_update", "prepaid", "rto"],
+    "languages": ["en", "hinglish", "hi", "ta"],
+    "reminder_delay_minutes": 30
+  },
+  "brands": {
+    "Acme": {
+      "tone": "friendly",
+      "allowed_actions": ["reattempt", "address_update", "prepaid", "rto"],
+      "languages": ["en", "hinglish", "hi", "ta"],
+      "reminder_delay_minutes": 20
+    },
+    "FormalCo": {
+      "tone": "formal",
+      "allowed_actions": ["reattempt", "address_update", "rto"],
+      "languages": ["en", "hi"],
+      "reminder_delay_minutes": 45
+    }
+  }
+}
