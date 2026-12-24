@@ -136,6 +136,27 @@ def test_eval_routes_are_absent_when_eval_mode_is_false():
         engine.dispose()
 
 
+def test_eval_create_rejects_blank_awb_and_api_key_before_tms_call():
+    application, engine, _, clients = _test_app()
+    try:
+        with TestClient(application) as client:
+            missing_awb = client.post("/api/eval/conversations",
+                                      json={"awb": "", "tms_api_key": "k"})
+            assert missing_awb.status_code == 422
+            assert missing_awb.json()["detail"] == "awb is required"
+
+            missing_key = client.post("/api/eval/conversations",
+                                      json={"awb": "DLV1", "tms_api_key": ""})
+            assert missing_key.status_code == 422
+            assert missing_key.json()["detail"] == "tms_api_key is required"
+            # TestClient startup creates one idle TMS client for the poller; invalid
+            # eval input must not create a request client or call its TMS methods.
+            assert len(clients) == 1
+            assert clients[0].calls == []
+    finally:
+        engine.dispose()
+
+
 def test_admin_tick_route_runs_one_scheduler_cycle():
     application, engine, _, _ = _test_app(eval_mode=False)
     try:

@@ -454,6 +454,10 @@ def create_app(*, eval_mode: bool | None = None,
     if enabled:
         @application.post("/api/eval/conversations")
         async def eval_create(body: EvalConversationRequest):
+            if not body.awb.strip():
+                raise HTTPException(status_code=422, detail="awb is required")
+            if not body.tms_api_key.strip():
+                raise HTTPException(status_code=422, detail="tms_api_key is required")
             tms = tms_client_factory(settings.tms_base_url, body.tms_api_key)
             try:
                 event = _normalize_ndr(await tms.get_ndr_by_awb(body.awb), body.awb)
