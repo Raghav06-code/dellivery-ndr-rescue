@@ -38,6 +38,8 @@ class MaskPIILogFilter(logging.Filter):
     """Replace PII in rendered log text before it reaches a handler."""
 
     def filter(self, record: logging.LogRecord) -> bool:
+        if record.name == "uvicorn.access":
+            return True
         try:
             record.msg = mask_pii(record.getMessage())
             record.args = ()
@@ -88,6 +90,8 @@ def install_pii_log_filter() -> None:
     old_handle = logging.Logger.handle
     if not getattr(old_handle, "_pii_safe_handle", False):
         def safe_handle(logger, record):
+            if record.name == "uvicorn.access":
+                return old_handle(logger, record)
             filter_instance.filter(record)
             return old_handle(logger, record)
         safe_handle._pii_safe_handle = True
