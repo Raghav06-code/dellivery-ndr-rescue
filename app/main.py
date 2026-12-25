@@ -126,7 +126,11 @@ def _normalize_ndr(response, awb: str) -> dict:
             event = event[0] if event else None
         if not isinstance(event, dict):
             break
-        nested = next((event[key] for key in ("ndr", "item", "data", "items", "ndrs")
+        # A real NDR can contain an "items" list for the order's products.
+        # Once this object looks like an event, do not unwrap its contents.
+        if "awb" in event or {"reason_code", "ndr_id"}.issubset(event):
+            break
+        nested = next((event[key] for key in ("ndr", "data", "ndrs")
                        if isinstance(event.get(key), (dict, list))), None)
         if nested is None:
             break
