@@ -117,6 +117,28 @@ def test_pin_and_intent_parsing_uses_sample_phrases():
     assert not is_off_topic(SAMPLE_PHRASES[25])
 
 
+def test_refuses_order_recognizes_new_multilingual_phrases():
+    for phrase in (
+        "do not want this",
+        "don't want the order",
+        "not interested",
+        "cancel this",
+        "refused",
+        "return this",
+        "nahi chahta",
+        "wapas bhej do",
+        "नहीं चाहती",
+        "वापस कर दो",
+        "திருப்பி அனுப்புங்கள்",
+        "வாங்க வேண்டாம்",
+    ):
+        assert refuses_order(phrase), phrase
+
+    assert not refuses_order("yes")
+    assert not refuses_order("kal subah theek hai")
+    assert not refuses_order("I want to pay online")
+
+
 def test_address_parts_extract_from_sample_address_turn():
     parts = extract_address_parts(
         "The address is wrong. It is Flat 302, Shanti Apartments, Sector 21, near SBI ATM, pincode 560038"

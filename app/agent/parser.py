@@ -99,6 +99,11 @@ def refuses_order(text: str) -> bool:
     return _has_phrase(text, (
         "never ordered", "did not order", "didn't order", "cancel", "nahi chahiye",
         "don't want it anymore", "do not want it anymore", "return it", "send it back",
+        "do not want this", "don't want this", "do not want the order", "don't want the order",
+        "not interested", "do not want", "don't want", "cancel this", "cancel the order",
+        "refuse", "refused", "return this", "nahi chahta", "nahi chahti", "nahi chahiye ye",
+        "wapas bhej do", "wapas kar do", "नहीं चाहता", "नहीं चाहती", "वापस भेज दो",
+        "वापस कर दो", "வேண்டாம்", "திருப்பி அனுப்புங்கள்", "வாங்க வேண்டாம்",
         "मैंने ऑर्डर नहीं किया", "मैंने यह ऑर्डर नहीं किया", "रद्द कीजिए", "रद्द करें",
         "नहीं चाहिए", "वापस ले जाइए", "நான் இதை ஆர்டர் செய்யவில்லை", "ரத்து செய்யுங்கள்", "வேண்டாம்",
     ))
