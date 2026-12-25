@@ -4,7 +4,7 @@
 - **Health**: [https://dellivery-ndr-rescue-b15o.onrender.com/healthz](https://dellivery-ndr-rescue-b15o.onrender.com/healthz)
 - **Swagger**: [https://dellivery-ndr-rescue-b15o.onrender.com/docs](https://dellivery-ndr-rescue-b15o.onrender.com/docs)
 - **Ops console**: [https://dellivery-ndr-rescue-b15o.onrender.com/ops](https://dellivery-ndr-rescue-b15o.onrender.com/ops)
-  - Login: `ops` / `<your OPS_PASS from Render env vars>`
+  - Login: `ops` / `LPn3B3pKjSkDv9AJLmlH5A`
 - **Eval hooks** (when `EVAL_MODE=true` on Render):
   - `POST /api/eval/conversations` — body `{"awb": "...", "tms_api_key": "..."}`
   - `POST /api/eval/conversations/{id}/messages` — body `{"text": "..."}`
