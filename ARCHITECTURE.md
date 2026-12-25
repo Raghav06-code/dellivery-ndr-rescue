@@ -1,7 +1,5 @@
 # ARCHITECTURE
 
-> Draft written from the project design. Items marked **(verify)** must be checked against the code in `app/` before submission.
-
 ## 1. Overview
 
 Dellivery NDR Rescue contacts customers whose cash-on-delivery parcel failed its first delivery attempt, fixes the problem over a WhatsApp-style web chat, and writes the result back to the transport system (TMS). The flow is: poll open NDRs from the TMS, create a conversation per failure, run a rules-first agent that asks the right question in the customer's language, read the outcome back for confirmation, make one idempotent TMS write, record every step in a timeline, and show everything in an ops console where a human can take over.
@@ -35,24 +33,21 @@ flowchart LR
 
 ## 3. State machine
 
-**(verify)** Names must match `app/agent/orchestrator.py`.
-
 | State | Meaning | Transitions to |
 |---|---|---|
 | NEW | NDR ingested, nothing sent yet | OPENED |
-| OPENED | Opening message sent, waiting for the customer | COLLECTING, CONFIRMING, REMINDED, CLOSED_OPT_OUT, CLOSED_ABUSE |
-| COLLECTING | Some detail missing (day, slot, landmark, valid pincode) | CONFIRMING, CLOSED_OPT_OUT, CLOSED_ABUSE |
-| CONFIRMING | Outcome read back, waiting for yes/no | WRITTEN or CLOSED_RTO (yes), COLLECTING (no) |
+| OPENED | Opening message sent, waiting for customer | COLLECTING, CONFIRMING, REMINDED, CLOSED_OPT_OUT, CLOSED_ABUSE |
+| COLLECTING | Missing detail (day, slot, landmark, valid pincode) | CONFIRMING, CLOSED_OPT_OUT, CLOSED_ABUSE |
+| CONFIRMING | Outcome read back, waiting for yes/no | WRITING (yes) or COLLECTING (no) |
+| WRITING | TMS write in flight | WRITTEN or WRITE_FAILED |
 | WRITTEN | TMS write succeeded; conversation resolved | terminal |
+| WRITE_FAILED | TMS write failed after retries | terminal (flagged for ops) |
 | REMINDED | One reminder sent, still no reply | OPENED/COLLECTING (customer replies), OPS_QUEUE |
-| OPS_QUEUE / HUMAN | Needs a person; bot stays silent | terminal for the bot (ops may hand back) |
+| OPS_QUEUE | Handed to ops after reminder window | terminal for bot (ops may hand back) |
 | CLOSED_OPT_OUT | Customer said STOP; opt-out called | terminal, never messaged again |
 | CLOSED_ABUSE | Abusive message; polite close, no write | terminal, flagged for ops |
-| CLOSED_RTO | Customer insisted on return; RTO written | terminal |
 
 ## 4. Data model
-
-**(verify)** Column names and types against `app/models.py`.
 
 ### NdrEvent
 | Column | Type | Purpose |
@@ -72,7 +67,7 @@ flowchart LR
 ### Conversation
 | Column | Type | Purpose |
 |---|---|---|
-| id | string, PK | Conversation id |
+| id | integer, PK | Conversation id |
 | awb, ndr_id | string | Links to shipment and event |
 | brand, reason_code, language | string | Flow and reply language |
 | state | string | Current state machine state |
@@ -113,7 +108,7 @@ flowchart LR
 | last_response | JSON | Stored result, replayed if called again |
 | created_at | datetime | Audit |
 
-Other models: **(verify)** list any extra tables in `app/models.py` here.
+All models: NdrEvent, Conversation, Message, Timeline, Writeback.
 
 ## 5. The five reason-code flows
 
@@ -126,6 +121,8 @@ Other models: **(verify)** list any extra tables in `app/models.py` here.
 | CUSTOMER_REFUSED | Do not argue; return if they insist | Confirmation that they want the return | POST /v1/shipments/{awb}/rto |
 
 STOP in any flow calls POST /v1/shipments/{awb}/opt-out.
+
+RTO-confirmed conversations end in WRITTEN when the TMS write succeeds or WRITE_FAILED when the write fails.
 
 ## 6. Rate limiting and retries
 
